@@ -1,0 +1,10 @@
+{
+  "name": "tanamao-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/site.test.mjs",
+    "pronto": "node tools/pronto.mjs",
+    "local": "node tools/servidor.mjs"
+  }
+}
