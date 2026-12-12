@@ -8,17 +8,16 @@ const semComentario = html => html.replace(/<!--[\s\S]*?-->/g, '')
 const cartao = app => semComentario(ler('index.html')).match(new RegExp(`data-app="${app}"[\\s\\S]*?</article>`))[0]
 const links = html => [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1])
 
-test('Meu Guincho leva para a compra certa', () => {
-  assert.deepEqual(links(cartao('meu-guincho')), ['https://meuguincho.lovable.app/comprar'])
-  assert.match(cartao('meu-guincho'), /R\$&nbsp;49,90<\/b> por ano/)
-})
-
-test('apps sem venda liberada mostram Em breve, sem botão', () => {
-  for (const app of ['meu-decor', 'reserva-certa']) {
-    assert.deepEqual(links(cartao(app)), [], app)
-    assert.match(cartao(app), /Em breve/, app)
+test('cada app leva para a compra certa, com o preço certo', () => {
+  const apps = {
+    'meu-guincho': ['https://meuguincho.lovable.app/comprar', ['49,90']],
+    'meu-decor': ['https://meu-decor.lovable.app/comprar', ['69,90', '14,90']],
+    'reserva-certa': ['https://reservacertaapp.lovable.app/comprar', ['49,90']],
   }
-  assert.doesNotMatch(cartao('reserva-certa'), /R\$/)
+  for (const [app, [url, precos]] of Object.entries(apps)) {
+    assert.deepEqual(links(cartao(app)), [url], app)
+    for (const p of precos) assert.ok(cartao(app).includes(`R$&nbsp;${p}`), `${app}: ${p}`)
+  }
 })
 
 test('textos sem as palavras proibidas', () => {

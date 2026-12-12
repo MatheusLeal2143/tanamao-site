@@ -54,8 +54,6 @@ nav a:hover{color:var(--menta)}
 .cartao li{padding:8px 0;border-bottom:1px solid #E3EEEA;font-size:.95rem}
 .preco{margin:auto 0 16px}
 .preco b{font-size:1.45rem;font-weight:800}
-.breve{margin-top:auto;text-align:center;font-weight:600;padding:13px;border:2px dashed #B9CEC7;border-radius:14px;color:var(--suave)}
-.preco + .breve{margin-top:0}
 
 .passos{list-style:none;padding:0;display:grid;gap:28px;counter-reset:passo}
 .passos li{counter-increment:passo;border-top:2px solid #2B4A40;padding-top:18px}
