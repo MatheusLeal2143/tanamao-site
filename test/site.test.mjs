@@ -10,7 +10,7 @@ const links = html => [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1])
 
 test('cada app leva para a compra certa, com o preço certo', () => {
   const apps = {
-    'meu-guincho': ['https://meuguincho.lovable.app/comprar', ['49,90']],
+    'meu-guincho': ['https://meuguincho.tanamaoapps.com.br/comprar', ['49,90']],
     'meu-decor': ['https://meu-decor.lovable.app/comprar', ['69,90', '14,90']],
     'reserva-certa': ['https://reservacertaapp.lovable.app/comprar', ['49,90']],
   }
