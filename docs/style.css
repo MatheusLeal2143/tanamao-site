@@ -48,6 +48,7 @@ nav a:hover{color:var(--menta)}
 .cartao{--cor:var(--amarelo);display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:26px;border-top:8px solid var(--cor);box-shadow:0 8px 30px rgb(11 31 24 / .08)}
 .decor{--cor:#E8558C}
 .reserva{--cor:#7B4FD1}
+.volante{--cor:var(--menta)}
 .cartao img{border-radius:15px;margin-bottom:16px}
 .para{color:var(--suave);font-size:.95rem}
 .cartao ul{list-style:none;padding:0;margin:18px 0}
@@ -77,7 +78,7 @@ main h1 + h2{margin-top:32px}
 @media (min-width:860px){
   .chamada-grade{grid-template-columns:1fr auto}
   .blocos{display:grid}
-  .cartoes{grid-template-columns:repeat(3,1fr)}
+  .cartoes{grid-template-columns:repeat(2,1fr)}
   .passos{grid-template-columns:repeat(3,1fr)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
